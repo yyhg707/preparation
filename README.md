@@ -86,3 +86,5 @@ sw.js                 离线缓存
 ## 许可证
 
 [MIT](LICENSE)：可以自由使用、修改、再发布，保留原许可证声明即可。
+
+logo 字体 `fonts/prep-logo.woff2` 是 Righteous（Brian J. Bonislawsky / Astigmatic）只保留 logo 字母的子集，按 [SIL Open Font License 1.1](fonts/OFL.txt) 使用，改名为 PrepLogo。

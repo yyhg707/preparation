@@ -42,7 +42,7 @@ function showLogin(message = '') {
   const mask = document.createElement('div');
   mask.className = 'login-mask';
   mask.innerHTML = `<form class="login" autocomplete="off">
-      <h1 class="logo">prep<span>aration</span></h1>
+      <h1 class="logo">preparation</h1>
       <p class="login-sub">连接你的 GitHub 私有数据仓库，电脑、手机、平板共用同一份数据。</p>
       <label>数据仓库<input name="repo" placeholder="你的用户名/preparation-data"></label>
       <label>访问密钥<input name="token" type="password" placeholder="github_pat_…"></label>
