@@ -9,6 +9,10 @@ const CFG_REPO = 'prep.repo';
 const CFG_TOKEN = 'prep.token';
 const ui = { filter: 'all', q: '', selected: null, tab: 'detail' }; // tab: detail | db | 版本 id
 
+// 选了某个分类才出现的补充字段：[字段, 分类, 标签, 示例]
+const EXTRAS = [['company', 'intern', '公司', '如：百度'], ['award', 'award', '奖项名称', '如：挑战杯校级金奖']];
+const extrasOf = (d) => EXTRAS.filter(([field, cat]) => d.categories.includes(cat) && (d[field] || '').trim()).map(([field]) => d[field].trim());
+
 const cur = () => (ui.selected ? S.store.records.get(ui.selected) : null);
 const findBlock = (d, bid) => d.blocks.find((b) => b.id === bid);
 const findVersion = (d, vid) => d.versions.find((v) => v.id === vid);
@@ -140,7 +144,8 @@ function wireGlobal() {
   const main = $('#main');
   main.addEventListener('click', onMainClick);
   main.addEventListener('input', (e) => {
-    if (e.target.id === 'title') S.update(ui.selected, (d) => { d.title = e.target.value; });
+    const { id, value } = e.target;
+    if (id === 'title' || EXTRAS.some(([field]) => field === id)) S.update(ui.selected, (d) => { d[id] = value; });
   });
   main.addEventListener('change', (e) => {
     const { id } = e.target;
@@ -184,7 +189,7 @@ const searchCache = new Map();
 function haystack(d) {
   const hit = searchCache.get(d.id);
   if (hit && hit.at === d.updatedAt) return hit.text;
-  const parts = [d.title, toPlainText(d.detail)];
+  const parts = [d.title, d.company, d.award, toPlainText(d.detail)];
   for (const v of d.versions) parts.push(v.name, v.role, toPlainText(v.html));
   for (const b of d.blocks) {
     if (b.type === 'text') parts.push(toPlainText(b.html));
@@ -211,7 +216,7 @@ function renderList() {
     (ui.filter === 'all' || r.data.categories.includes(ui.filter)) && (!ui.q || haystack(r.data).includes(ui.q)));
   $('#list').innerHTML = items.length
     ? items.map(({ data: d, dirty, conflict }) => {
-      const range = fmtRange(d.start, d.end);
+      const range = [fmtRange(d.start, d.end), ...extrasOf(d).map(esc)].filter(Boolean).join(' · ');
       const flag = conflict ? '<span class="flag">冲突</span>' : dirty ? '<span class="udot" title="未同步"></span>' : '';
       return `<div class="item ${d.id === ui.selected ? 'on' : ''}" data-id="${d.id}">
           <div class="t"><span class="t-text">${esc(d.title.trim() || '未命名事件')}</span>${flag}</div>
@@ -314,9 +319,13 @@ function renderMain() {
         <span class="cats">${CATEGORIES.map(([k, n]) =>
           `<button class="cat ${k} ${d.categories.includes(k) ? 'on' : ''}" data-cat="${k}">${n}</button>`).join('')}</span>
       </div>
+      <div class="extras">${EXTRAS.map(([field, cat, label, ph]) =>
+        `<label class="extra" data-extra="${cat}"><span>${label}</span><input id="${field}" maxlength="60" placeholder="${ph}"></label>`).join('')}</div>
     </div>
     <div class="tabs" id="tabs">${tabsHTML(d)}</div>
     <div id="tab-body"></div>`;
+  for (const [field] of EXTRAS) $(`#${field}`).value = d[field] || '';
+  syncExtras(d);
   $('#title').value = d.title;
   $('#start').value = d.start;
   const end = $('#end');
@@ -324,6 +333,11 @@ function renderMain() {
   end.disabled = d.end === 'now';
   renderConflict();
   renderTab();
+}
+
+// 勾了对应分类才显示；取消勾选只是隐藏，内容保留。
+function syncExtras(d) {
+  for (const el of document.querySelectorAll('[data-extra]')) el.hidden = !d.categories.includes(el.dataset.extra);
 }
 
 function renderConflict() {
@@ -815,6 +829,7 @@ async function onMainClick(e) {
       x.categories = CATEGORIES.map(([c]) => c).filter((c) => set.has(c));
     });
     cat.classList.toggle('on', d.categories.includes(k));
+    syncExtras(d);
     return;
   }
   const tab = t.closest('[data-tab]');

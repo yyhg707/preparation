@@ -94,6 +94,12 @@ input { font: inherit; color: inherit; }
 .cats { display: flex; flex-wrap: wrap; gap: 6px; }
 .cat { font-size: 12px; padding: 1px 10px; border-radius: 999px; font-weight: 600; color: var(--faint); border: 1px dashed #d8d3ca; }
 .cat.on { border: 1px solid transparent; }
+.extras { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
+.extras:not(:has(.extra:not([hidden]))) { display: none; }
+.extra { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--sub); }
+.extra input { width: 240px; max-width: 60vw; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 14px; font-weight: 600; color: var(--text); background: #fff; outline: none; }
+.extra input:focus { border-color: #b8c6ff; }
+.extra input::placeholder { font-weight: 400; color: var(--faint); }
 
 .tabs { display: flex; gap: 4px; margin-top: 22px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }

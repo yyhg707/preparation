@@ -38,7 +38,7 @@ function noteOk() {
 }
 
 export function isBlank(d) {
-  return !d.title.trim() && !d.start && !toPlainText(d.detail) && !d.versions.length && !d.blocks.length;
+  return !d.title.trim() && !d.start && !(d.company || '').trim() && !(d.award || '').trim() && !toPlainText(d.detail) && !d.versions.length && !d.blocks.length;
 }
 
 function persist(rec) {
