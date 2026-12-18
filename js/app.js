@@ -44,18 +44,18 @@ function showLogin(message = '') {
   mask.innerHTML = `<form class="login" autocomplete="off">
       <h1 class="logo">prep<span>aration</span></h1>
       <p class="login-sub">连接你的 GitHub 私有数据仓库，电脑、手机、平板共用同一份数据。</p>
-      <label>数据仓库<input name="repo" placeholder="用户名/仓库名"></label>
+      <label>数据仓库<input name="repo" placeholder="你的用户名/preparation-data"></label>
       <label>访问密钥<input name="token" type="password" placeholder="github_pat_…"></label>
       <p class="login-err"></p>
       <button class="btn primary big" type="submit">连接</button>
-      <a class="login-help" href="https://github.com/yyhg707/preparation#获取访问密钥" target="_blank" rel="noopener">怎么获取访问密钥？</a>
+      <a class="login-help" href="https://github.com/yyhg707/preparation#第一次使用" target="_blank" rel="noopener">第一次用？看这里：建数据仓库、获取访问密钥</a>
     </form>`;
   const form = $('form', mask);
   const err = $('.login-err', mask);
   err.textContent = message;
-  form.elements.repo.value = localStorage.getItem(CFG_REPO) || 'yyhg707/preparation-data';
+  form.elements.repo.value = localStorage.getItem(CFG_REPO) || '';
   document.body.appendChild(mask);
-  form.elements.token.focus();
+  form.elements[form.elements.repo.value ? 'token' : 'repo'].focus();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
