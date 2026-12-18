@@ -10,12 +10,12 @@
 
 每台设备第一次打开都要填一次「访问密钥」。这个密钥只能读写 `preparation-data` 这一个仓库。
 
-1. 电脑浏览器登录 GitHub，打开 https://github.com/settings/personal-access-tokens/new
-2. **Token name** 填 `preparation`；**Expiration** 选 1 年左右（到期后按同样步骤再生成一个）。
-3. **Repository access** 选 **Only select repositories**，下拉里只勾 `yyhg707/preparation-data`。
-4. **Permissions → Repository permissions** 里找到 **Contents**，改成 **Read and write**（Metadata 会自动变成只读，不用管）。
-5. 点最下面的 **Generate token**，复制以 `github_pat_` 开头的那串字符。GitHub 只显示这一次，建议存进密码管理器或手机备忘录（不要发到聊天里）。
-6. 打开网页，「数据仓库」保持 `yyhg707/preparation-data`，「访问密钥」粘贴刚才那串，点连接。
+1. 电脑浏览器登录 GitHub（右上角头像要是 yyhg707），打开这个链接，名称、有效期（366 天）和 Contents 读写权限都已经预先填好：
+   https://github.com/settings/personal-access-tokens/new?name=preparation&description=preparation+app&target_name=yyhg707&expires_in=366&contents=write
+2. **Repository access** 选 **Only select repositories**，下拉里只勾 `yyhg707/preparation-data`。
+3. 往下看 **Permissions**，确认 **Repository** 一栏里有 **Contents: Read and write**（Metadata: Read-only 会自动出现）。**一定要有 Contents**：只勾仓库、不加权限的密钥什么都访问不了，网页会提示"找不到这个仓库，或者密钥没有它的权限"。没有的话，在 Permissions 右边的搜索框输入 `Contents` 添加，并把权限改成 Read and write。
+4. 点最下面的 **Generate token**，复制以 `github_pat_` 开头的那串字符。GitHub 只显示这一次，建议存进密码管理器或手机备忘录（不要发到聊天里）。
+5. 打开网页，「数据仓库」保持 `yyhg707/preparation-data`，「访问密钥」粘贴刚才那串，点连接。
 
 密钥丢了或泄露了：到 https://github.com/settings/personal-access-tokens 把旧的删掉，重新生成一个，各设备在「设置 → 更换仓库或密钥」里重填。
 

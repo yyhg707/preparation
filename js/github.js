@@ -56,7 +56,7 @@ export function createClient({ repo, token }) {
   return {
     async checkRepo() {
       const res = await call('GET', '');
-      if (res.status === 404) throw new Error('找不到这个仓库，或者密钥没有它的权限');
+      if (res.status === 404) throw new Error('找不到这个仓库，或者密钥没有它的权限。生成密钥时要勾选这个仓库，并在 Permissions 里添加 Contents（Read and write）。');
       if (!res.ok) throw await failure(res, '连接');
       return res.json();
     },
