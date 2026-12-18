@@ -1,0 +1,64 @@
+# preparation
+
+我的经历库：把实习、项目、奖项、科研、实践都记在一个地方。每件事有「详情」「数据库」（截图、表格、随手记），还可以按投递方向加不同的描述版本（产品版、咨询版、英文版……），一键复制纯文本粘进简历。
+
+- 网页地址：https://yyhg707.github.io/preparation/
+- 这个仓库（公开）只放软件代码，**不放任何个人数据**。
+- 数据放在私有仓库 `yyhg707/preparation-data`，电脑、手机、平板都读写这一份。
+
+## 获取访问密钥
+
+每台设备第一次打开都要填一次「访问密钥」。这个密钥只能读写 `preparation-data` 这一个仓库。
+
+1. 电脑浏览器登录 GitHub，打开 https://github.com/settings/personal-access-tokens/new
+2. **Token name** 填 `preparation`；**Expiration** 选 1 年左右（到期后按同样步骤再生成一个）。
+3. **Repository access** 选 **Only select repositories**，下拉里只勾 `yyhg707/preparation-data`。
+4. **Permissions → Repository permissions** 里找到 **Contents**，改成 **Read and write**（Metadata 会自动变成只读，不用管）。
+5. 点最下面的 **Generate token**，复制以 `github_pat_` 开头的那串字符。GitHub 只显示这一次，建议存进密码管理器或手机备忘录（不要发到聊天里）。
+6. 打开网页，「数据仓库」保持 `yyhg707/preparation-data`，「访问密钥」粘贴刚才那串，点连接。
+
+密钥丢了或泄露了：到 https://github.com/settings/personal-access-tokens 把旧的删掉，重新生成一个，各设备在「设置 → 更换仓库或密钥」里重填。
+
+## 装成 App
+
+- **Windows（Edge / Chrome）**：打开网页，地址栏右侧点「安装」图标（或菜单 → 应用 → 将此站点作为应用安装）。之后在开始菜单里就能找到。
+- **iPhone / iPad（Safari）**：分享按钮 → 添加到主屏幕。
+- **三星平板（Chrome 或三星浏览器）**：菜单 → 添加到主屏幕 / 安装应用。
+
+## 同步怎么工作
+
+- 打字时内容先存在本机，停下约 3 秒自动同步到云端；`Ctrl+S` 立即同步。左下角显示同步状态。
+- 打开或切回 App 时会拉取别的设备上的修改，之后每 2 分钟再拉一次。
+- 同一件事在两台设备上同时改了，会提示冲突，让你选「用云端版本」或「保留本机版本」，不会悄悄覆盖。
+- 没网时可以看、也可以改文字，联网后自动补同步；上传和删除截图需要联网。
+- 每次保存都是数据仓库里的一次提交，GitHub 上能看到全部历史，误删了可以从历史里找回。
+
+数据仓库里的结构：
+
+```
+events/<事件id>.json        一件事的全部文字内容
+images/<事件id>/<图片id>.jpg  截图（上传时压缩到长边 1600px）
+```
+
+## 在 Windows 上改代码
+
+1. 安装 [GitHub Desktop](https://desktop.github.com/)，用 yyhg707 登录。
+2. File → Clone repository → 选 `yyhg707/preparation` → Clone。
+3. 用任意编辑器改文件。想在本地先看效果：在仓库目录打开终端运行 `python -m http.server 8000`，浏览器打开 http://localhost:8000 。
+4. 回到 GitHub Desktop，左下角写一句改了什么 → **Commit to main** → **Push origin**。
+5. 一两分钟后网页自动更新。已安装的 App 关掉重开就是新版本。
+
+代码结构：
+
+```
+index.html            页面骨架
+css/app.css           全部样式
+js/app.js             界面：列表、事件页、编辑器、数据库
+js/sync.js            本机缓存和云端同步
+js/github.js          GitHub 接口
+js/richtext.js        富文本清理、复制纯文本
+js/ui.js              弹窗、菜单、提示
+js/images.js          截图压缩
+js/idb.js             本机数据库
+sw.js                 离线缓存
+```
